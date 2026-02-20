@@ -1,0 +1,41 @@
+BasedOnStyle: LLVM
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+NamespaceIndentation: All
+IndentCaseLabels: false
+
+# Braces - Allman style
+BreakBeforeBraces: Allman
+
+# Alignment
+AlignAfterOpenBracket: AlwaysBreak
+PointerAlignment: Right
+BinPackArguments: false
+BinPackParameters: false
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+
+# Line width
+ColumnLimit: 120
+
+# Includes
+SortIncludes: Never
+
+# Namespace
+FixNamespaceComments: false
+
+# Templates
+AlwaysBreakTemplateDeclarations: Yes
+
+# Short statements
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortBlocksOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortLoopsOnASingleLine: false
+AllowShortLambdasOnASingleLine: Inline
+
+# Misc
+SpaceBeforeParens: ControlStatements

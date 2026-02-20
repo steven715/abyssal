@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/clang-format.sh",
+            "timeout": 30,
+            "statusMessage": "Running clang-format..."
+          }
+        ]
+      }
+    ]
+  }
+}

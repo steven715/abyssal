@@ -1,0 +1,10 @@
+build/
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Compile commands (generated)
+compile_commands.json
