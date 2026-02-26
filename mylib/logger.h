@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <memory>
+#include <spdlog/fmt/fmt.h>
 
 namespace mylib
 {
@@ -47,15 +48,27 @@ namespace mylib
 
     // 带格式化的日志函数
     template <typename... Args>
-    void log_info_fmt(const std::string &fmt, Args &&...args);
+    void log_info_fmt(const std::string &format, Args &&...args)
+    {
+        log_info(fmt::format(fmt::runtime(format), std::forward<Args>(args)...));
+    }
 
     template <typename... Args>
-    void log_error_fmt(const std::string &fmt, Args &&...args);
+    void log_error_fmt(const std::string &format, Args &&...args)
+    {
+        log_error(fmt::format(fmt::runtime(format), std::forward<Args>(args)...));
+    }
 
     template <typename... Args>
-    void log_warn_fmt(const std::string &fmt, Args &&...args);
+    void log_warn_fmt(const std::string &format, Args &&...args)
+    {
+        log_warn(fmt::format(fmt::runtime(format), std::forward<Args>(args)...));
+    }
 
     template <typename... Args>
-    void log_debug_fmt(const std::string &fmt, Args &&...args);
+    void log_debug_fmt(const std::string &format, Args &&...args)
+    {
+        log_debug(fmt::format(fmt::runtime(format), std::forward<Args>(args)...));
+    }
 
 }
