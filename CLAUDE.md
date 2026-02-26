@@ -23,9 +23,27 @@ cmake --build --preset release
 ./build/debug/example/logger_example
 ```
 
+## Test Commands
+
+```bash
+# Build and run all tests
+cmake --preset debug
+cmake --build --preset debug
+ctest --preset all --output-on-failure
+
+# Run by category
+ctest --preset unit          # Unit tests only
+ctest --preset integration   # Integration tests only
+
+# Run specific test suite
+./build/debug/tests/unit_tests --gtest_filter="LogFmtTest.*"
+```
+
+Tests use Google Test. Three test executables: `unit_tests` (37 tests), `integration_tests` (14 tests), `edge_tests` (10 tests). Controlled by `ABYSSAL_BUILD_TESTS` CMake option (ON by default).
+
 ## Dependencies
 
-Managed via vcpkg (`vcpkg.json`). The only direct dependency is **spdlog**.
+Managed via vcpkg (`vcpkg.json`). Dependencies: **spdlog** and **gtest** (test only).
 
 ## Architecture
 
@@ -33,6 +51,11 @@ Managed via vcpkg (`vcpkg.json`). The only direct dependency is **spdlog**.
   - `logger.h` — Public API: `LoggerConfig` struct, `LogLevel` enum, `init_logger()`, `shutdown_logger()`, `log_*()` and `log_*_fmt()` functions. All in `mylib` namespace.
   - `logger.cpp` — Implementation using global state (`g_logger`, `g_initialized`). Sets up spdlog with rotating file sink + optional console color sink, either async (thread pool) or sync. Auto-initializes with defaults via `ensure_initialized()` if `init_logger()` wasn't called explicitly.
 - **`example/`** — Example executable (`logger_example`) linking against `mylib`, demonstrating all API features.
+- **`tests/`** — Google Test suite
+  - `test_helpers.h` — Shared test fixture (`LoggerTestFixture`) with temp dir management and log file utilities.
+  - `unit/` — Unit tests: LogLevel enum, LoggerConfig defaults, init/shutdown lifecycle, log functions, level control, formatted logging.
+  - `integration/` — Integration tests: async/sync modes, file rotation, multi-threaded logging, console output.
+  - `edge/` — Edge cases: double init, shutdown without init, auto-init, empty/long/special messages.
 
 ## Key Design Details
 
