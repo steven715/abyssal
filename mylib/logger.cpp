@@ -61,14 +61,14 @@ namespace mylib
                 config.log_file_path,
                 config.max_file_size,
                 config.max_files);
-            file_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [thread %t] %v");
+            file_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%f] [%l] [thread %t] [%s:%#] %v");
             sinks.push_back(file_sink);
 
             // 如果启用控制台输出，添加控制台 sink
             if (config.console_output)
             {
                 auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
-                console_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%^%l%$] %v");
+                console_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%f] [%^%l%$] [%s:%#] %v");
                 sinks.push_back(console_sink);
             }
 
@@ -159,46 +159,46 @@ namespace mylib
         }
     }
 
-    void log_trace(const std::string &message)
+    void log_trace(const std::string &message, const char *file, int line)
     {
         ensure_initialized();
         if (g_logger)
-            g_logger->trace(message);
+            g_logger->log(spdlog::source_loc{file, line, ""}, spdlog::level::trace, message);
     }
 
-    void log_debug(const std::string &message)
+    void log_debug(const std::string &message, const char *file, int line)
     {
         ensure_initialized();
         if (g_logger)
-            g_logger->debug(message);
+            g_logger->log(spdlog::source_loc{file, line, ""}, spdlog::level::debug, message);
     }
 
-    void log_info(const std::string &message)
+    void log_info(const std::string &message, const char *file, int line)
     {
         ensure_initialized();
         if (g_logger)
-            g_logger->info(message);
+            g_logger->log(spdlog::source_loc{file, line, ""}, spdlog::level::info, message);
     }
 
-    void log_warn(const std::string &message)
+    void log_warn(const std::string &message, const char *file, int line)
     {
         ensure_initialized();
         if (g_logger)
-            g_logger->warn(message);
+            g_logger->log(spdlog::source_loc{file, line, ""}, spdlog::level::warn, message);
     }
 
-    void log_error(const std::string &message)
+    void log_error(const std::string &message, const char *file, int line)
     {
         ensure_initialized();
         if (g_logger)
-            g_logger->error(message);
+            g_logger->log(spdlog::source_loc{file, line, ""}, spdlog::level::err, message);
     }
 
-    void log_critical(const std::string &message)
+    void log_critical(const std::string &message, const char *file, int line)
     {
         ensure_initialized();
         if (g_logger)
-            g_logger->critical(message);
+            g_logger->log(spdlog::source_loc{file, line, ""}, spdlog::level::critical, message);
     }
 
 }

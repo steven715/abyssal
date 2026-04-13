@@ -85,8 +85,8 @@ TEST_F(LogFunctionsTest, LogFormatIncludesTimestamp)
     mylib::shutdown_logger();
 
     std::string content = read_log_file();
-    // 匹配 [YYYY-MM-DD HH:MM:SS.mmm] 格式
-    std::regex ts_pattern(R"(\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}\])");
+    // 匹配 [YYYY-MM-DD HH:MM:SS.uuuuuu] 格式（微秒精度）
+    std::regex ts_pattern(R"(\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{6}\])");
     EXPECT_TRUE(std::regex_search(content, ts_pattern));
 }
 
