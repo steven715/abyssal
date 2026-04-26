@@ -4,7 +4,7 @@
 #include <vector>
 #include <iostream>
 
-using namespace mylib;
+using namespace abyssal;
 
 int main()
 {

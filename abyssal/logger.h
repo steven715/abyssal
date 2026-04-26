@@ -3,7 +3,7 @@
 #include <memory>
 #include <spdlog/fmt/fmt.h>
 
-namespace mylib
+namespace abyssal
 {
 
     // 日志级别
@@ -47,12 +47,12 @@ namespace mylib
     void log_critical(const std::string &message, const char *file = __builtin_FILE(), int line = __builtin_LINE());
 
     // 带格式化的日志宏（正确捕获调用位置）
-#define MYLIB_LOG_INFO_FMT(format, ...) mylib::log_info(fmt::format(fmt::runtime(format), __VA_ARGS__))
-#define MYLIB_LOG_ERROR_FMT(format, ...) mylib::log_error(fmt::format(fmt::runtime(format), __VA_ARGS__))
-#define MYLIB_LOG_WARN_FMT(format, ...) mylib::log_warn(fmt::format(fmt::runtime(format), __VA_ARGS__))
-#define MYLIB_LOG_DEBUG_FMT(format, ...) mylib::log_debug(fmt::format(fmt::runtime(format), __VA_ARGS__))
+#define ABYSSAL_LOG_INFO_FMT(format, ...) abyssal::log_info(fmt::format(fmt::runtime(format), __VA_ARGS__))
+#define ABYSSAL_LOG_ERROR_FMT(format, ...) abyssal::log_error(fmt::format(fmt::runtime(format), __VA_ARGS__))
+#define ABYSSAL_LOG_WARN_FMT(format, ...) abyssal::log_warn(fmt::format(fmt::runtime(format), __VA_ARGS__))
+#define ABYSSAL_LOG_DEBUG_FMT(format, ...) abyssal::log_debug(fmt::format(fmt::runtime(format), __VA_ARGS__))
 
-    // 带格式化的日志函数（注意：源文件位置将显示为 logger.h，如需正确位置请使用上方的 MYLIB_LOG_*_FMT 宏）
+    // 带格式化的日志函数（注意：源文件位置将显示为 logger.h，如需正确位置请使用上方的 ABYSSAL_LOG_*_FMT 宏）
     template <typename... Args>
     void log_info_fmt(const std::string &format, Args &&...args)
     {

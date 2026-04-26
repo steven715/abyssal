@@ -28,7 +28,7 @@ namespace test_utils
         void TearDown() override
         {
             // 重置全局状态
-            mylib::shutdown_logger();
+            abyssal::shutdown_logger();
 
             // 清理临时文件
             std::error_code ec;
@@ -36,14 +36,14 @@ namespace test_utils
         }
 
         // 构建指向临时目录的测试配置
-        mylib::LoggerConfig
+        abyssal::LoggerConfig
         make_config(const std::string &filename = "test.log", bool async = false, bool console = false)
         {
-            mylib::LoggerConfig config;
+            abyssal::LoggerConfig config;
             config.log_file_path = (test_dir_ / filename).string();
             config.async_logging = async;
             config.console_output = console;
-            config.level = mylib::LogLevel::Trace; // 测试中最宽松级别
+            config.level = abyssal::LogLevel::Trace; // 测试中最宽松级别
             return config;
         }
 
@@ -60,20 +60,6 @@ namespace test_utils
         bool log_file_exists(const std::string &filename = "test.log")
         {
             return std::filesystem::exists(test_dir_ / filename);
-        }
-
-        // 统计测试目录中匹配的日志文件数
-        size_t count_log_files(const std::string &stem = "test")
-        {
-            size_t count = 0;
-            for (const auto &entry : std::filesystem::directory_iterator(test_dir_))
-            {
-                if (entry.path().filename().string().find(stem) != std::string::npos)
-                {
-                    ++count;
-                }
-            }
-            return count;
         }
     };
 

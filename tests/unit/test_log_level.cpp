@@ -6,12 +6,12 @@
 TEST(LogLevelTest, AllValuesAreDefined)
 {
     // 确保所有枚举值都能编译和使用
-    mylib::LogLevel trace = mylib::LogLevel::Trace;
-    mylib::LogLevel debug = mylib::LogLevel::Debug;
-    mylib::LogLevel info = mylib::LogLevel::Info;
-    mylib::LogLevel warn = mylib::LogLevel::Warn;
-    mylib::LogLevel error = mylib::LogLevel::Error;
-    mylib::LogLevel critical = mylib::LogLevel::Critical;
+    abyssal::LogLevel trace = abyssal::LogLevel::Trace;
+    abyssal::LogLevel debug = abyssal::LogLevel::Debug;
+    abyssal::LogLevel info = abyssal::LogLevel::Info;
+    abyssal::LogLevel warn = abyssal::LogLevel::Warn;
+    abyssal::LogLevel error = abyssal::LogLevel::Error;
+    abyssal::LogLevel critical = abyssal::LogLevel::Critical;
 
     EXPECT_NE(static_cast<int>(trace), static_cast<int>(critical));
     (void)debug;
@@ -23,23 +23,23 @@ TEST(LogLevelTest, AllValuesAreDefined)
 TEST(LogLevelTest, OrderingIsCorrect)
 {
     // 验证级别顺序：Trace < Debug < Info < Warn < Error < Critical
-    EXPECT_LT(static_cast<int>(mylib::LogLevel::Trace), static_cast<int>(mylib::LogLevel::Debug));
-    EXPECT_LT(static_cast<int>(mylib::LogLevel::Debug), static_cast<int>(mylib::LogLevel::Info));
-    EXPECT_LT(static_cast<int>(mylib::LogLevel::Info), static_cast<int>(mylib::LogLevel::Warn));
-    EXPECT_LT(static_cast<int>(mylib::LogLevel::Warn), static_cast<int>(mylib::LogLevel::Error));
-    EXPECT_LT(static_cast<int>(mylib::LogLevel::Error), static_cast<int>(mylib::LogLevel::Critical));
+    EXPECT_LT(static_cast<int>(abyssal::LogLevel::Trace), static_cast<int>(abyssal::LogLevel::Debug));
+    EXPECT_LT(static_cast<int>(abyssal::LogLevel::Debug), static_cast<int>(abyssal::LogLevel::Info));
+    EXPECT_LT(static_cast<int>(abyssal::LogLevel::Info), static_cast<int>(abyssal::LogLevel::Warn));
+    EXPECT_LT(static_cast<int>(abyssal::LogLevel::Warn), static_cast<int>(abyssal::LogLevel::Error));
+    EXPECT_LT(static_cast<int>(abyssal::LogLevel::Error), static_cast<int>(abyssal::LogLevel::Critical));
 }
 
 TEST(LogLevelTest, AllValuesAreDistinct)
 {
     // 确保所有枚举值互不相同
     std::vector<int> values = {
-        static_cast<int>(mylib::LogLevel::Trace),
-        static_cast<int>(mylib::LogLevel::Debug),
-        static_cast<int>(mylib::LogLevel::Info),
-        static_cast<int>(mylib::LogLevel::Warn),
-        static_cast<int>(mylib::LogLevel::Error),
-        static_cast<int>(mylib::LogLevel::Critical),
+        static_cast<int>(abyssal::LogLevel::Trace),
+        static_cast<int>(abyssal::LogLevel::Debug),
+        static_cast<int>(abyssal::LogLevel::Info),
+        static_cast<int>(abyssal::LogLevel::Warn),
+        static_cast<int>(abyssal::LogLevel::Error),
+        static_cast<int>(abyssal::LogLevel::Critical),
     };
 
     for (size_t i = 0; i < values.size(); ++i)

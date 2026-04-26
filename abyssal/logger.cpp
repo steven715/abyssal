@@ -6,7 +6,7 @@
 #include <filesystem>
 #include <vector>
 
-namespace mylib
+namespace abyssal
 {
 
     namespace
@@ -80,7 +80,7 @@ namespace mylib
 
                 // 创建异步 logger
                 g_logger = std::make_shared<spdlog::async_logger>(
-                    "mylib_async_logger",
+                    "abyssal_async_logger",
                     sinks.begin(),
                     sinks.end(),
                     spdlog::thread_pool(),
@@ -89,7 +89,7 @@ namespace mylib
             else
             {
                 // 创建同步 logger
-                g_logger = std::make_shared<spdlog::logger>("mylib_logger", sinks.begin(), sinks.end());
+                g_logger = std::make_shared<spdlog::logger>("abyssal_logger", sinks.begin(), sinks.end());
             }
 
             // 设置日志级别

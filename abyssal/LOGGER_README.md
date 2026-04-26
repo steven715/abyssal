@@ -1,8 +1,8 @@
-# MyLib Logger - 高性能异步日志库
+# Abyssal Logger - 高性能异步日志库
 
 ## 概述
 
-MyLib Logger 是一个基于 spdlog 的高性能日志库，支持：
+Abyssal Logger 是一个基于 spdlog 的高性能日志库，支持：
 - ✅ **非阻塞异步日志** - 提升日志性能，不影响主业务逻辑
 - ✅ **文件自动轮转** - 自动管理日志文件大小和数量
 - ✅ **多线程安全** - 线程安全的日志写入
@@ -34,17 +34,17 @@ MyLib Logger 是一个基于 spdlog 的高性能日志库，支持：
 
 int main() {
     // 1. 初始化 logger（使用默认配置）
-    mylib::init_logger();
+    abyssal::init_logger();
 
     // 2. 记录日志
-    mylib::log_info("Application started");
-    mylib::log_debug("Debug information");
-    mylib::log_warn("Warning message");
-    mylib::log_error("Error occurred");
-    mylib::log_critical("Critical error!");
+    abyssal::log_info("Application started");
+    abyssal::log_debug("Debug information");
+    abyssal::log_warn("Warning message");
+    abyssal::log_error("Error occurred");
+    abyssal::log_critical("Critical error!");
 
     // 3. 程序退出前关闭 logger（确保所有日志写入完成）
-    mylib::shutdown_logger();
+    abyssal::shutdown_logger();
 
     return 0;
 }
@@ -56,7 +56,7 @@ int main() {
 #include "logger.h"
 
 int main() {
-    mylib::LoggerConfig config;
+    abyssal::LoggerConfig config;
 
     // 配置日志文件路径
     config.log_file_path = "logs/myapp.log";
@@ -66,7 +66,7 @@ int main() {
     config.max_files = 5;  // 最多保留5个日志文件
 
     // 配置日志级别
-    config.level = mylib::LogLevel::Debug;
+    config.level = abyssal::LogLevel::Debug;
 
     // 启用异步日志（推荐，高性能）
     config.async_logging = true;
@@ -76,13 +76,13 @@ int main() {
     config.console_output = true;
 
     // 初始化
-    mylib::init_logger(config);
+    abyssal::init_logger(config);
 
     // 使用...
-    mylib::log_info("Custom logger initialized");
+    abyssal::log_info("Custom logger initialized");
 
     // 关闭
-    mylib::shutdown_logger();
+    abyssal::shutdown_logger();
 
     return 0;
 }
@@ -188,11 +188,11 @@ for (auto& t : threads) {
 ```cpp
 int main() {
     // 程序启动时初始化
-    mylib::init_logger();
+    abyssal::init_logger();
 
     // 使用 RAII 确保关闭
     struct LoggerGuard {
-        ~LoggerGuard() { mylib::shutdown_logger(); }
+        ~LoggerGuard() { abyssal::shutdown_logger(); }
     } guard;
 
     // 业务逻辑...
@@ -211,7 +211,7 @@ config.level = LogLevel::Info;  // 生产环境不记录 Debug
 config.async_logging = true;     // 必须开启异步
 config.console_output = false;   // 生产环境关闭控制台输出
 
-mylib::init_logger(config);
+abyssal::init_logger(config);
 ```
 
 ### 3. 开发环境配置
@@ -221,7 +221,7 @@ config.log_file_path = "logs/dev.log";
 config.level = LogLevel::Debug;  // 开发环境记录详细日志
 config.console_output = true;    // 开启控制台输出便于调试
 
-mylib::init_logger(config);
+abyssal::init_logger(config);
 ```
 
 ### 4. 性能关键场景
@@ -232,7 +232,7 @@ config.async_logging = true;        // 必须异步
 config.async_queue_size = 32768;    // 加大队列
 config.console_output = false;      // 关闭控制台（性能开销大）
 
-mylib::init_logger(config);
+abyssal::init_logger(config);
 ```
 
 ## 日志格式
