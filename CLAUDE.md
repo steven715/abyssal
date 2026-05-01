@@ -8,7 +8,9 @@ Abyssal is a C++17 async logging library built on top of spdlog. It provides a s
 
 ## Build Commands
 
-Requires CMake 3.20+, GCC/G++, and vcpkg (`$VCPKG_ROOT` must be set).
+Requires CMake 3.20+, GCC/G++, Ninja, and vcpkg.
+
+Vcpkg toolchain 由 `CMakeLists.txt` 自動偵測：優先讀 `$VCPKG_ROOT`，找不到再掃 `~/vcpkg`、`/opt/vcpkg`、`/usr/local/vcpkg`、`C:/vcpkg`、`C:/dev/vcpkg`。若 vcpkg 裝在以上路徑外，請設 `VCPKG_ROOT` 或傳 `-DCMAKE_TOOLCHAIN_FILE=...`。
 
 ```bash
 # Configure and build (debug)
